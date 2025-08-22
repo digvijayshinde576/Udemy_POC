@@ -1,0 +1,41 @@
+#spring.application.name=product_query_service
+
+#spring:
+#  kafka:
+#    consumer:
+#      bootstrap-servers: localhost:9092
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring.json.trusted.packages: "*"
+spring:
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: product_query_group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.value.default.type: com.product.dto.ProductEvent
+      enable-auto-commit: true
+
+  application:
+    name: product_query_service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cqrs
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+  jpa.properties:
+    hibernate.format_sql: true
+    hibernate.default_schema: product
+server:
+  port: 9091
